@@ -1,18 +1,21 @@
 name: 申请测试账号
-description: 现在没开放注册，在这里申请手动开号
+description: 现在没开放注册，留邮箱，开好后把账号和初始密码发到你邮箱
 labels: ["account"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        issue 是公开的，邮箱谁都能看到。不想被爬可以写成 `name at gmail.com` 这样。
+        初始密码只发邮件，不会回在 issue 里。第一次登录要改密码。
+  - type: input
+    id: email
+    attributes:
+      label: 邮箱
+      description: 账号和初始密码发到这里
+    validations:
+      required: true
   - type: input
     id: username
     attributes:
-      label: 想用的用户名
-      description: 字母、数字或横杠。开好后初始密码通过你留的联系方式发给你
-    validations:
-      required: true
-  - type: input
-    id: contact
-    attributes:
-      label: 联系方式
-      description: V2EX 用户名、Telegram 或 QQ 都行
-    validations:
-      required: true
+      label: 想用的用户名（可不填）
+      description: 2–32 位，小写字母、数字、下划线或横杠，字母或数字开头。不填就用邮箱 @ 前面的部分
