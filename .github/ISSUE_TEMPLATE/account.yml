@@ -1,0 +1,18 @@
+name: 申请测试账号
+description: 现在没开放注册，在这里申请手动开号
+labels: ["account"]
+body:
+  - type: input
+    id: username
+    attributes:
+      label: 想用的用户名
+      description: 字母、数字或横杠。开好后初始密码通过你留的联系方式发给你
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式
+      description: V2EX 用户名、Telegram 或 QQ 都行
+    validations:
+      required: true

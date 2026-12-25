@@ -1,0 +1,44 @@
+name: 报 bug
+description: 请求报错、掉号、页面异常等
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "**不要贴 Key、Token、账号 JSON、代理账密。** 截图前先打码。"
+  - type: textarea
+    id: what
+    attributes:
+      label: 出了什么问题
+      description: 你做了什么，期望怎样，实际怎样
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: 客户端
+      options:
+        - Claude Code
+        - Codex
+        - CC Switch
+        - 网页面板
+        - 其他（下面写）
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 模型
+      placeholder: 例如 claude-opus-5-5
+  - type: input
+    id: time
+    attributes:
+      label: 大概时间
+      placeholder: 例如 2026-12-25 22:30（北京时间）
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 报错原文或截图
+      description: 有 x-request-id 的话一起贴上，查起来最快
+      render: text
